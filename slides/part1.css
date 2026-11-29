@@ -1,0 +1,642 @@
+/* ==========================================================================
+   SLIDES 1–4 POLISH STYLES (Museum-Grade Editorial & Cross-Slide Morph Ready)
+   Scoped strictly with .s1-*, .s2-*, .s3-*, .s4-* classes.
+   Outer slide & banner backgrounds remain transparent for the Morph Stage.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   SLIDE 1: DIAGONAL SPLIT COVER
+   -------------------------------------------------------------------------- */
+.s1-left {
+  padding: 64px 44px 86px 78px;
+  gap: 18px;
+}
+
+.s1-brand {
+  gap: 12px;
+}
+
+.s1-emblem {
+  width: 38px;
+  height: 38px;
+  background: rgba(228, 163, 0, 0.16);
+  border: 1px solid rgba(217, 155, 0, 0.42);
+  box-shadow: 0 6px 16px -8px rgba(196, 137, 0, 0.45);
+}
+
+.s1-kicker-text {
+  display: inline-block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.s1-hairline {
+  width: 56px;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--crimson) 0%, var(--gold) 100%);
+  margin: 2px 0 4px;
+}
+
+.s1-title {
+  width: fit-content;
+  max-width: 100%;
+  font-size: clamp(3.15rem, 5.2vw, 4.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.s1-title span {
+  margin-top: 10px;
+  font-size: 0.56em;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--crimson);
+}
+
+.s1-desc {
+  max-width: 452px;
+  font-size: 1.02rem;
+  line-height: 1.68;
+  color: var(--ink-muted);
+}
+
+.s1-pill-row {
+  margin-top: 6px;
+}
+
+.s1-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 24px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #F0B418 0%, #DF9D00 100%);
+  border: 1px solid rgba(255, 250, 238, 0.42);
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow:
+    0 14px 28px -14px rgba(156, 108, 0, 0.55),
+    inset 0 1px 0 rgba(255, 253, 248, 0.45);
+}
+
+.s1-pill-sep {
+  font-size: 0.58rem;
+  color: var(--crimson);
+  opacity: 0.85;
+}
+
+.s1-media {
+  position: relative;
+}
+
+.s1-media-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(108deg, rgba(27, 14, 6, 0.24) 0%, transparent 32%),
+    radial-gradient(ellipse at 72% 48%, transparent 52%, rgba(24, 10, 4, 0.34) 100%);
+  z-index: 2;
+}
+
+.s1-stroke .s1-stroke-echo {
+  transition-delay: 360ms;
+}
+
+/* --------------------------------------------------------------------------
+   SLIDE 2: WHEN IS TẾT NGUYÊN ĐÁN? (MARIGOLD LEFT + CREAM FACT CARDS)
+   -------------------------------------------------------------------------- */
+.s2-split {
+  grid-template-columns: 43% 57%;
+  padding: 50px 72px 86px;
+  gap: 46px;
+}
+
+.s2-left {
+  gap: 18px;
+}
+
+.s2-kicker-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+}
+
+.s2-emblem {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(252, 248, 240, 0.94);
+  border: 1.5px solid rgba(255, 253, 248, 0.9);
+  color: var(--gold-deep);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 10px 22px -10px rgba(30, 18, 4, 0.28);
+}
+
+.s2-kicker {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 11px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(252, 248, 240, 0.96);
+  border: 1px solid rgba(255, 253, 248, 0.85);
+}
+
+.s2-heading {
+  width: fit-content;
+  max-width: 100%;
+  font-size: clamp(2.55rem, 4.1vw, 3.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.s2-heading .white-line {
+  margin-top: 4px;
+  text-shadow: 0 10px 26px rgba(120, 74, 0, 0.18);
+}
+
+.s2-lead {
+  font-size: 1.02rem;
+  line-height: 1.66;
+  color: rgba(27, 21, 16, 0.9);
+}
+
+.s2-lunar-note {
+  margin-top: 4px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgba(252, 248, 240, 0.42);
+  border: 1px solid rgba(255, 252, 244, 0.52);
+  border-left: 3.5px solid var(--crimson);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.s2-lunar-note p {
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: rgba(27, 21, 16, 0.88);
+}
+
+.s2-meta-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.s2-meta-tags span {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(252, 248, 240, 0.82);
+  color: var(--ink);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.s2-cards {
+  gap: 18px;
+}
+
+.s2-card {
+  position: relative;
+  padding: 23px 28px 23px 24px;
+  border-radius: 22px;
+  background: rgba(252, 248, 240, 0.97);
+  border: 1px solid rgba(255, 253, 248, 0.92);
+  box-shadow:
+    0 20px 42px -20px rgba(48, 28, 4, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  align-items: flex-start;
+  gap: 18px;
+  overflow: hidden;
+  transition-property: opacity, transform, box-shadow;
+}
+
+.s2-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 3.5px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, var(--gold) 0%, var(--crimson) 100%);
+  opacity: 0.85;
+}
+
+.s2-slide.active .s2-card:hover {
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 24px 48px -18px rgba(48, 28, 4, 0.34);
+}
+
+.s2-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(240, 180, 24, 0.24), rgba(228, 163, 0, 0.12));
+  border: 1px solid rgba(217, 155, 0, 0.34);
+  color: var(--gold-deep);
+}
+
+.s2-card-body {
+  flex: 1;
+  padding-right: 26px;
+}
+
+.s2-card-eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin-bottom: 4px;
+}
+
+.s2-card h3 {
+  font-size: 1.28rem;
+  line-height: 1.24;
+  margin-bottom: 6px;
+}
+
+.s2-card p {
+  font-size: 0.9rem;
+  line-height: 1.56;
+  color: var(--ink-muted);
+}
+
+.s2-card-num {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: rgba(196, 137, 0, 0.24);
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   SLIDE 3 & SLIDE 4 SHARED BANNER ALIGNMENT (Synced to 148px Morph Actor)
+   -------------------------------------------------------------------------- */
+.s3-banner,
+.s4-banner {
+  height: 148px;
+  min-height: 148px;
+  padding: 0 184px 0 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.s3-banner-kicker-row,
+.s4-banner-kicker-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+}
+
+.s3-banner-emblem,
+.s4-banner-emblem {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(252, 248, 240, 0.92);
+  color: var(--gold-deep);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px -6px rgba(30, 18, 4, 0.25);
+}
+
+.s3-banner-emblem .tet-icon,
+.s4-banner-emblem .tet-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.s3-kicker,
+.s4-kicker {
+  margin-bottom: 0;
+  width: fit-content;
+  color: rgba(27, 21, 16, 0.78);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+}
+
+.s3-title,
+.s4-title {
+  width: fit-content;
+  max-width: 100%;
+  font-size: clamp(2.15rem, 3.45vw, 3.05rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+/* --------------------------------------------------------------------------
+   SLIDE 3: CELEBRATION TIMELINE (4-STAGE CONNECTED EDITORIAL TIMELINE)
+   -------------------------------------------------------------------------- */
+.s3-body {
+  padding: 32px 76px 86px;
+  gap: 28px;
+}
+
+.s3-timeline-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.s3-track-line {
+  position: absolute;
+  top: 28px;
+  left: 34px;
+  right: 34px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(217, 155, 0, 0.25) 0%, var(--gold) 50%, var(--crimson) 72%, rgba(217, 155, 0, 0.25) 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.95s var(--ease-expo) 260ms;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.s3-slide.active .s3-track-line {
+  transform: scaleX(1);
+}
+
+.s3-grid {
+  position: relative;
+  z-index: 2;
+  gap: 22px;
+}
+
+.s3-stage {
+  background: rgba(252, 248, 240, 0.92);
+  border: 1px solid rgba(217, 155, 0, 0.26);
+  border-radius: 22px;
+  padding: 20px 22px 24px;
+  gap: 11px;
+  box-shadow: 0 14px 32px -20px rgba(38, 25, 8, 0.2);
+}
+
+.s3-stage-featured {
+  background: linear-gradient(180deg, rgba(255, 251, 244, 0.98) 0%, rgba(252, 244, 230, 0.96) 100%);
+  border-color: rgba(180, 35, 44, 0.36);
+  box-shadow:
+    0 18px 38px -18px rgba(180, 35, 44, 0.2),
+    inset 0 2px 0 rgba(180, 35, 44, 0.72);
+}
+
+.s3-node-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.s3-node {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 3px solid var(--cream-soft);
+  box-shadow: 0 0 0 2px rgba(217, 155, 0, 0.55);
+}
+
+.s3-node-crimson {
+  background: var(--crimson);
+  box-shadow: 0 0 0 2px rgba(180, 35, 44, 0.45);
+}
+
+.s3-step-num {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: rgba(196, 137, 0, 0.55);
+}
+
+.s3-step-crimson {
+  color: var(--crimson);
+}
+
+.s3-tag {
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.s3-tag-crimson {
+  background: rgba(180, 35, 44, 0.12);
+  color: var(--crimson);
+}
+
+.s3-stage h3 {
+  font-size: 1.32rem;
+  line-height: 1.22;
+}
+
+.s3-stage p {
+  font-size: 0.89rem;
+  line-height: 1.6;
+}
+
+.s3-proverb-row {
+  padding-top: 22px;
+  border-top: 1px solid rgba(217, 155, 0, 0.3);
+  gap: 18px;
+}
+
+.s3-proverb-chip {
+  padding: 15px 18px;
+  border-radius: 18px;
+  background: rgba(252, 248, 240, 0.96);
+  border: 1px solid rgba(217, 155, 0, 0.34);
+  box-shadow: 0 12px 26px -18px rgba(38, 25, 8, 0.22);
+}
+
+.s3-day-1 {
+  background: linear-gradient(145deg, #F0B418, #D99B00);
+}
+
+.s3-day-2 {
+  background: linear-gradient(145deg, #E8AC0C, #C88C00);
+}
+
+.s3-day-3 {
+  background: linear-gradient(145deg, #D0333C, #B4232C);
+  color: #FFFDF8;
+}
+
+.s3-proverb-chip strong {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  margin-bottom: 2px;
+}
+
+.s3-proverb-chip span {
+  font-size: 0.81rem;
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   SLIDE 4: THE DEEP MEANING OF TẾT (GEOMETRIC FLORAL GALLERY PILLARS)
+   -------------------------------------------------------------------------- */
+.s4-body {
+  padding: 34px 76px 86px;
+  gap: 28px;
+}
+
+.s4-grid {
+  gap: 22px;
+}
+
+.s4-pillar {
+  position: relative;
+  background: rgba(252, 248, 240, 0.92);
+  border: 1px solid rgba(217, 155, 0, 0.26);
+  border-radius: 22px;
+  padding: 24px 22px 26px;
+  gap: 12px;
+  box-shadow: 0 14px 32px -20px rgba(38, 25, 8, 0.2);
+}
+
+.s4-pillar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 2.5px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, transparent, rgba(228, 163, 0, 0.65), transparent);
+}
+
+.s4-pillar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.s4-glyph-halo {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 180, 24, 0.18) 0%, rgba(248, 241, 228, 0.4) 72%);
+  border: 1px solid rgba(217, 155, 0, 0.34);
+  display: grid;
+  place-items: center;
+}
+
+.s4-glyph-halo .floral-glyph {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0;
+  color: var(--gold-deep);
+}
+
+/* Staggered organic breathing motion across the 4 geometric blooms */
+.s4-slide.active .s4-glyph-1 { animation-delay: 0s; }
+.s4-slide.active .s4-glyph-2 { animation-delay: -2.2s; }
+.s4-slide.active .s4-glyph-3 { animation-delay: -4.4s; }
+.s4-slide.active .s4-glyph-4 { animation-delay: -6.6s; }
+
+.s4-roman {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  background: rgba(180, 35, 44, 0.08);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.s4-pillar h3 {
+  font-size: 1.34rem;
+  line-height: 1.24;
+}
+
+.s4-pillar p {
+  font-size: 0.9rem;
+  line-height: 1.62;
+}
+
+.s4-quote {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px 36px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, rgba(252, 248, 240, 0.98), rgba(248, 237, 214, 0.86), rgba(252, 248, 240, 0.98));
+  border: 1px solid rgba(217, 155, 0, 0.36);
+  border-left: 4px solid var(--crimson);
+  text-align: center;
+  box-shadow: 0 14px 30px -20px rgba(38, 25, 8, 0.22);
+}
+
+.s4-quote-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.22rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.s4-quote-mark {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  line-height: 0.8;
+  color: var(--gold);
+  font-style: normal;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE SAFETY (Matches styles.css breakpoint)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1060px) {
+  .s1-left,
+  .s2-split {
+    padding: 36px 28px 80px;
+  }
+  .s3-banner,
+  .s4-banner {
+    height: auto;
+    min-height: 120px;
+    padding: 24px 28px;
+  }
+  .s3-body,
+  .s4-body {
+    padding: 24px 28px 80px;
+  }
+  .s3-track-line {
+    display: none;
+  }
+  .s3-proverb-row {
+    grid-template-columns: 1fr;
+  }
+}

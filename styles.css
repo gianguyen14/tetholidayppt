@@ -1,0 +1,1604 @@
+/* ==========================================================================
+   TẾT NGUYÊN ĐÁN — WARM CREAM & MARIGOLD EDITORIAL PRESENTATION
+   Inspired by friendly-professional cream, sunny gold & full-bleed photo frames
+   ========================================================================== */
+
+:root {
+  --cream: #F8F1E4;
+  --cream-soft: #FCF8F0;
+  --cream-deep: #EFE4CE;
+
+  --gold: #E4A300;
+  --gold-bright: #F0B418;
+  --gold-deep: #C48900;
+  --gold-line: #D99B00;
+  --gold-pill: #E8B120;
+
+  --crimson: #B4232C;
+  --crimson-soft: #D63B43;
+
+  --ink: #1B1510;
+  --ink-muted: #52463A;
+  --ink-soft: #7A6B5C;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --slide-duration: 0.68s;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 18px 40px -16px rgba(38, 25, 8, 0.16);
+  --shadow-photo: 0 22px 44px -18px rgba(30, 18, 4, 0.28);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+/* ==========================================================================
+   DECK & SMOOTH TRANSITION ENGINE
+   ========================================================================== */
+#petals-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0.42;
+}
+
+/* Top Ultra-Thin Golden Progress Ribbon */
+.top-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(228, 163, 0, 0.14);
+  z-index: 80;
+  pointer-events: none;
+}
+
+.top-progress-fill {
+  height: 100%;
+  width: 9%;
+  background: linear-gradient(90deg, var(--crimson), var(--gold), var(--gold-bright));
+  box-shadow: 0 0 12px rgba(228, 163, 0, 0.65);
+  transition: width 0.78s var(--ease-expo);
+}
+
+.deck {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  perspective: 1600px;
+}
+
+/* ==========================================================================
+   TRUE CROSS-SLIDE MORPH STAGE (PERSISTENT SCENE ACTORS — MAGIC MOVE)
+   GPU-composited translate3d + rotate + smooth px dimensions & 4-corner radii
+   across all 11 slides at 60fps forward and backward.
+   ========================================================================== */
+.morph-stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+  contain: layout style paint;
+}
+
+.morph-actor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  will-change: transform, width, height, border-radius, opacity;
+  transition:
+    transform 0.92s var(--ease-expo),
+    width 0.92s var(--ease-expo),
+    height 0.92s var(--ease-expo),
+    border-radius 0.92s var(--ease-expo),
+    opacity 0.72s var(--ease-expo),
+    background 0.85s ease,
+    border-color 0.85s ease,
+    color 0.85s ease,
+    box-shadow 0.92s var(--ease-expo);
+}
+
+.morph-stage.morph-instant .morph-actor {
+  transition: none !important;
+}
+
+/* Actor 1: Hero Morphing Marigold Gold Surface */
+.actor-backdrop {
+  background: linear-gradient(145deg, #EBAD0D 0%, #DF9D00 100%);
+  box-shadow: 0 22px 54px -20px rgba(156, 108, 0, 0.42);
+}
+
+/* Actor 2 & 3: Persistent Orbital Hairline Rings (Safe Zones) */
+.actor-ring {
+  border-radius: 50%;
+  border: 1.6px solid rgba(217, 155, 0, 0.42);
+  background: transparent;
+}
+
+/* Actor 4: Persistent Geometric 4-Petal Tet Blossom Emblem */
+.actor-flower {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--gold-deep);
+}
+
+.actor-flower svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Actor 5: Accent Crimson Orb */
+.actor-dot {
+  border-radius: 50%;
+  background: linear-gradient(135deg, #D63B43, #B4232C);
+  box-shadow: 0 10px 26px -6px rgba(180, 35, 44, 0.45);
+}
+
+/* ==========================================================================
+   TRANSPARENT CONTENT LAYER — GHOST EXIT & FLIP MAGIC MOVE SYNCED WITH MORPH
+   ========================================================================== */
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+  background: transparent;
+  will-change: transform, opacity;
+}
+
+/* Outgoing slide content smoothly ghosts off-canvas while actors & FLIP elements morph */
+.slide.leaving {
+  opacity: 0;
+  visibility: visible;
+  z-index: 8;
+  pointer-events: none;
+  transition:
+    opacity 0.44s var(--ease-expo),
+    transform 0.56s var(--ease-expo);
+}
+
+body.dir-forward .slide.leaving {
+  transform: translate3d(-56px, 0, 0) scale(0.985);
+}
+
+body.dir-backward .slide.leaving {
+  transform: translate3d(56px, 0, 0) scale(0.985);
+}
+
+/* When FLIP elements are actively cross-morphing, keep outgoing slide anchored
+   so outgoing [data-morph-id] flight vectors align 1:1 with viewport coordinates */
+body.dir-forward .slide.leaving.has-morph,
+body.dir-backward .slide.leaving.has-morph {
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: opacity 0.42s var(--ease-expo);
+}
+
+/* Active slide content sits cleanly above the Morph Stage */
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 15;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 0.56s var(--ease-expo) 0.1s,
+    transform 0.76s var(--ease-expo) 0.06s;
+}
+
+/* Incoming slide with active FLIP morphs becomes visible immediately so
+   morphed [data-morph-id] elements glide uninterrupted from frame 0,
+   while non-morphed .reveal items still stagger in gracefully */
+.slide.active.has-morph {
+  transition:
+    opacity 0.22s ease 0s,
+    transform 0.72s var(--ease-expo) 0s;
+}
+
+/* Synchronous off-paint measurement state for pixel-exact FLIP destination rects */
+.slide.morph-measuring,
+.slide.morph-measuring *,
+.slide.morph-measuring *::before,
+.slide.morph-measuring *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+.slide.morph-measuring {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: none !important;
+  pointer-events: none !important;
+}
+
+.slide.morph-measuring .reveal,
+.slide.morph-measuring .reveal-pop,
+.slide.morph-measuring .curved-cream-panel,
+.slide.morph-measuring .gallery-card,
+.slide.morph-measuring .floral-col,
+.slide.morph-measuring .food-clean-col {
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+/* Active FLIP morph target & transparent ancestor overrides (no .reveal conflict) */
+.slide [data-morph-id].morph-flip-active,
+.slide.active [data-morph-id].morph-flip-active {
+  opacity: 1 !important;
+  transition: none !important;
+  animation: none !important;
+  will-change: transform, opacity;
+}
+
+.slide .morph-ancestor-instant,
+.slide.active .morph-ancestor-instant,
+.slide.active .photo-cards-3 .gallery-card.morph-ancestor-instant {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  transition-delay: 0ms !important;
+  animation: none !important;
+}
+
+.slide.leaving [data-morph-id].morph-source-active {
+  transition: none !important;
+  animation: none !important;
+  will-change: transform, opacity;
+}
+
+/* Special Iris Bloom on Full-Bleed Fireworks background so text/FLIP never clips */
+@keyframes enterIris {
+  0%   { clip-path: circle(0% at 50% 50%); opacity: 0.65; }
+  100% { clip-path: circle(150% at 50% 50%); opacity: 1; }
+}
+
+.slide.entering[data-transition="iris-bloom"] .fullbleed-bg,
+.slide.entering[data-transition="iris-bloom"] .fullbleed-tint {
+  animation: enterIris 0.96s var(--ease-expo) both;
+}
+
+.slide.entering[data-transition="iris-bloom"]:not(.has-morph):not(:has(.fullbleed-bg)) {
+  animation: enterIris 0.92s var(--ease-expo) both;
+}
+
+/* Cover & Band layouts stay transparent so persistent Morph Actors shine seamlessly */
+.bg-cream,
+.bg-gold,
+.layout-cover,
+.layout-header-band,
+.layout-top-photo,
+.layout-cream-showcase,
+.layout-thankyou {
+  background: transparent !important;
+}
+
+/* On Slides 3 & 4, the persistent #actor-backdrop IS the rounded gold top banner! */
+.gold-top-banner {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.gold-top-banner::after {
+  display: none;
+}
+
+/* ==========================================================================
+   CHOREOGRAPHED INNER ELEMENT ANIMATIONS (STAGGERED WITH MORPH)
+   ========================================================================== */
+.slide .reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.68s var(--ease-expo),
+    transform 0.78s var(--ease-expo);
+  transition-delay: calc(var(--d, 0) * 105ms + 240ms);
+}
+
+.slide.active .reveal {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.slide .reveal-pop {
+  opacity: 0;
+  transform: perspective(1000px) translate3d(0, 32px, 0) rotateX(7deg) scale(0.94);
+  transition:
+    opacity 0.7s var(--ease-expo),
+    transform 0.88s cubic-bezier(0.16, 1.1, 0.3, 1);
+  transition-delay: calc(var(--d, 0) * 105ms + 260ms);
+}
+
+.slide.active .reveal-pop {
+  opacity: 1;
+  transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+}
+
+/* Individual 3-column gallery card waterfall cascade */
+.slide .photo-cards-3 .gallery-card {
+  opacity: 0;
+  transform: perspective(1000px) translate3d(0, 42px, 0) rotateX(8deg) scale(0.95);
+  transition:
+    opacity 0.7s var(--ease-expo),
+    transform 0.86s cubic-bezier(0.16, 1.1, 0.3, 1);
+}
+.slide.active .photo-cards-3 .gallery-card:nth-child(1) { opacity: 1; transform: none; transition-delay: 280ms; }
+.slide.active .photo-cards-3 .gallery-card:nth-child(2) { opacity: 1; transform: none; transition-delay: 420ms; }
+.slide.active .photo-cards-3 .gallery-card:nth-child(3) { opacity: 1; transform: none; transition-delay: 560ms; }
+
+/* Individual 4-column floral & food waterfall cascade */
+.slide .floral-grid-4 .floral-col,
+.slide .food-bottom-grid .food-clean-col {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition:
+    opacity 0.66s var(--ease-expo),
+    transform 0.76s var(--ease-expo);
+}
+.slide.active .floral-grid-4 .floral-col:nth-child(1),
+.slide.active .food-bottom-grid .food-clean-col:nth-child(1) { opacity: 1; transform: none; transition-delay: 260ms; }
+.slide.active .floral-grid-4 .floral-col:nth-child(2),
+.slide.active .food-bottom-grid .food-clean-col:nth-child(2) { opacity: 1; transform: none; transition-delay: 360ms; }
+.slide.active .floral-grid-4 .floral-col:nth-child(3),
+.slide.active .food-bottom-grid .food-clean-col:nth-child(3) { opacity: 1; transform: none; transition-delay: 460ms; }
+.slide.active .floral-grid-4 .floral-col:nth-child(4),
+.slide.active .food-bottom-grid .food-clean-col:nth-child(4) { opacity: 1; transform: none; transition-delay: 560ms; }
+
+/* Curved Cream Panel on Slide 6 glides gracefully from bottom-left */
+.slide .curved-cream-panel {
+  transform: translate3d(-44px, 44px, 0);
+  opacity: 0;
+  transition:
+    opacity 0.72s var(--ease-expo) 180ms,
+    transform 0.86s var(--ease-expo) 180ms;
+}
+.slide.active .curved-cream-panel {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+.slide.active.has-morph .curved-cream-panel {
+  transition:
+    opacity 0.52s var(--ease-expo) 40ms,
+    transform 0.78s var(--ease-expo) 40ms;
+}
+
+/* Golden Diagonal Polyline draws itself smoothly on Slide 1 */
+.cover-gold-stroke polyline {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  transition: stroke-dashoffset 1.15s var(--ease-expo) 220ms;
+}
+.slide.active .cover-gold-stroke polyline {
+  stroke-dashoffset: 0;
+}
+
+/* Subtle Golden Silk Shimmer Flash during Slide Transitions */
+.transition-shimmer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0;
+  background: linear-gradient(108deg, transparent 36%, rgba(248, 224, 140, 0.22) 50%, transparent 64%);
+  transform: translate3d(-100%, 0, 0);
+}
+
+.transition-shimmer.sweep {
+  animation: silkShimmer 0.78s var(--ease-expo) forwards;
+}
+
+@keyframes silkShimmer {
+  0%   { opacity: 0; transform: translate3d(-75%, 0, 0); }
+  35%  { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(85%, 0, 0); }
+}
+
+/* Subtle Living Motion Keyframes (Ken Burns, Gentle Arc Drift, Floral Pulse) */
+@keyframes kenBurns {
+  0%   { transform: scale(1) translate3d(0, 0, 0); }
+  50%  { transform: scale(1.075) translate3d(-1.2%, -0.8%, 0); }
+  100% { transform: scale(1) translate3d(0, 0, 0); }
+}
+
+@keyframes arcFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%      { transform: translate3d(6px, -6px, 0) rotate(3deg); }
+}
+
+@keyframes flowerGentle {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50%      { transform: scale(1.06) rotate(6deg); }
+}
+
+.slide.active .ken-burns {
+  animation: kenBurns 14s ease-in-out infinite;
+}
+
+.deco-arc {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  animation: arcFloat 12s ease-in-out infinite;
+}
+
+.slide.active .floral-glyph {
+  animation: flowerGentle 9s ease-in-out infinite;
+}
+
+/* Themes */
+.bg-cream {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.bg-gold {
+  background: linear-gradient(145deg, #E9AC0C 0%, #DF9D00 100%);
+  color: var(--ink);
+}
+
+/* Video Clip Frames & Precision Crops */
+.clip-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.slide-video.seeking-hide {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.slide-video.seeking-hide.ready {
+  opacity: 1;
+}
+
+/* Cover right-panel red lanterns clip (00:00–00:08 of tet-clips.mp4) */
+.clip-lantern-cover {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 180%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  display: block;
+}
+
+/* Precision crop for left vertical card (hanging Tet charms, 00:40–00:52) */
+.clip-crop-left {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 435%;
+  height: auto;
+  transform: translate(-20%, -48.5%);
+  display: block;
+  pointer-events: none;
+}
+
+/* Precision crop for center vertical card (woman offering Li Xi, 00:40–00:52) */
+.clip-crop-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 435%;
+  height: auto;
+  transform: translate(-50.2%, -48.5%);
+  display: block;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   SHARED TYPOGRAPHY & BADGES
+   ========================================================================== */
+.flower-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+
+.flower-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(228, 163, 0, 0.16);
+  color: var(--gold-deep);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.gold-pill {
+  display: inline-block;
+  padding: 9px 22px;
+  border-radius: 10px;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.cream-pill {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 10px;
+  background: var(--cream-soft);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 20px -10px rgba(30, 18, 4, 0.22);
+}
+
+.tet-icon {
+  width: 22px;
+  height: 22px;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   LAYOUT A — SLIDE 1: DIAGONAL SPLIT COVER (Reference 00:00)
+   ========================================================================== */
+.layout-cover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 44% 56%;
+  background: var(--cream);
+}
+
+.cover-left {
+  position: relative;
+  z-index: 5;
+  padding: 64px 48px 80px 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.cover-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5.4vw, 4.9rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.cover-title span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.62em;
+  color: var(--crimson);
+  font-style: italic;
+}
+
+.cover-desc {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+  max-width: 440px;
+}
+
+.cover-photo-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* Signature diagonal cut like the Canva cover */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 16% 100%, 28% 52%);
+}
+
+.cover-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.04);
+  transition: transform 6s ease-out;
+}
+
+.slide.active .cover-photo-wrap img {
+  transform: scale(1);
+}
+
+/* Thin golden accent polyline along the diagonal cut */
+.cover-gold-stroke {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* ==========================================================================
+   LAYOUT B — MARIGOLD SPLIT WITH ROUNDED PHOTO / CARDS (Reference 00:10)
+   ========================================================================== */
+.layout-gold-split {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 44% 56%;
+  align-items: center;
+  padding: 54px 64px 76px;
+  gap: 44px;
+  z-index: 4;
+}
+
+.gold-split-left {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.split-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.1vw, 3.7rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+.split-heading .white-line {
+  display: block;
+  color: var(--cream-soft);
+}
+
+.split-heading .crimson-line {
+  display: block;
+  color: var(--crimson);
+  font-style: italic;
+}
+
+.split-lead {
+  font-size: 1rem;
+  line-height: 1.66;
+  color: rgba(27, 21, 16, 0.86);
+}
+
+.framed-photo-gold {
+  position: relative;
+  width: 100%;
+  height: 490px;
+  max-height: 68vh;
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  border: 1.5px solid rgba(255, 250, 238, 0.72);
+  background: rgba(255, 250, 238, 0.16);
+}
+
+.framed-photo-gold .photo-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-photo);
+}
+
+.framed-photo-gold img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Cream Fact Stack on Gold Slide (Slide 2) */
+.cream-fact-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cream-fact-card {
+  background: var(--cream-soft);
+  border-radius: var(--radius-md);
+  padding: 22px 26px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  border: 1px solid rgba(217, 155, 0, 0.25);
+}
+
+.cream-fact-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: rgba(228, 163, 0, 0.18);
+  color: var(--gold-deep);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.cream-fact-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+
+.cream-fact-card p {
+  font-size: 0.9rem;
+  line-height: 1.56;
+  color: var(--ink-muted);
+}
+
+/* Color Meaning Pills on Slide 8 */
+.attire-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.attire-bullet {
+  background: rgba(255, 250, 238, 0.84);
+  border-radius: 14px;
+  padding: 13px 16px;
+  font-size: 0.89rem;
+  line-height: 1.52;
+  color: var(--ink);
+}
+
+.color-pills-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.color-pill-card {
+  background: var(--cream-soft);
+  border-radius: 14px;
+  padding: 12px 12px;
+  text-align: center;
+  box-shadow: 0 8px 18px -10px rgba(30, 18, 4, 0.2);
+}
+
+.color-pill-card .dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  margin: 0 auto 7px;
+}
+
+.color-pill-card strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.color-pill-card span {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: var(--ink-muted);
+  display: block;
+}
+
+/* ==========================================================================
+   LAYOUT F — ROUNDED MARIGOLD HEADER + AIRY CREAM BODY (Reference 00:55)
+   ========================================================================== */
+.layout-header-band {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  z-index: 4;
+}
+
+.gold-top-banner {
+  background: linear-gradient(135deg, #E8AB0B 0%, #DE9C00 100%);
+  padding: 40px 76px 34px;
+  border-radius: 0 0 38px 38px;
+  position: relative;
+  box-shadow: 0 12px 28px -16px rgba(156, 108, 0, 0.45);
+}
+
+.gold-top-banner::after {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: -10px;
+  height: 26px;
+  border-bottom: 1.5px solid rgba(217, 155, 0, 0.55);
+  border-radius: 0 0 36px 36px;
+  pointer-events: none;
+}
+
+.banner-kicker {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(27, 21, 16, 0.68);
+  margin-bottom: 6px;
+}
+
+.banner-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.5vw, 3.1rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.band-body {
+  flex: 1;
+  padding: 40px 76px 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Geometric Floral Icon Columns (Reference 00:55) */
+.floral-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.floral-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.floral-glyph {
+  width: 64px;
+  height: 64px;
+  color: var(--gold-deep);
+  margin-bottom: 4px;
+}
+
+.floral-col h3 {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  color: var(--ink);
+  line-height: 1.24;
+}
+
+.floral-col p {
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--ink-muted);
+}
+
+.timeline-step-tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: rgba(228, 163, 0, 0.2);
+  color: #855A00;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.proverb-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding-top: 18px;
+  border-top: 1.5px solid rgba(217, 155, 0, 0.28);
+}
+
+.proverb-chip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--cream-soft);
+  border: 1.5px solid rgba(217, 155, 0, 0.3);
+}
+
+.proverb-day {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.proverb-chip strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.proverb-chip span {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.meaning-quote {
+  padding: 18px 28px;
+  border-radius: 16px;
+  background: var(--cream-soft);
+  border-left: 4px solid var(--gold);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.18rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   LAYOUT E — 3-COLUMN PHOTO GALLERY CARDS ON MARIGOLD (Reference 00:40)
+   ========================================================================== */
+.layout-gallery-3 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 46px 68px 78px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  z-index: 4;
+}
+
+.gallery-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.gallery-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.14;
+}
+
+.gallery-header p {
+  font-size: 0.96rem;
+  color: rgba(27, 21, 16, 0.82);
+  max-width: 460px;
+  line-height: 1.55;
+  text-align: right;
+}
+
+.photo-cards-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.gallery-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gallery-photo {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  max-height: 48vh;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-photo);
+  background: var(--cream-deep);
+}
+
+.gallery-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s var(--ease-expo);
+}
+
+.gallery-card:hover .gallery-photo img {
+  transform: scale(1.04);
+}
+
+.gallery-caption-box {
+  background: var(--cream-soft);
+  border-radius: 14px;
+  padding: 14px 18px;
+  box-shadow: 0 10px 22px -12px rgba(30, 18, 4, 0.24);
+  text-align: center;
+}
+
+.gallery-caption-box strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.gallery-caption-box span {
+  display: block;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   LAYOUT C — FULL-BLEED PHOTO + ORGANIC CURVED CREAM PANEL (Reference 00:22)
+   ========================================================================== */
+.layout-fullbleed-overlay {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.fullbleed-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fullbleed-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 10, 6, 0.18) 0%, rgba(20, 10, 6, 0.45) 100%);
+}
+
+/* Signature bottom-left curved cream wave card + right floating highlights */
+.curved-cream-panel {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 52%;
+  min-height: 58%;
+  background: var(--cream);
+  border-top-right-radius: 140px 110px;
+  padding: 46px 56px 76px 68px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  box-shadow: 16px -10px 44px rgba(15, 8, 4, 0.28);
+}
+
+.curved-cream-panel::before {
+  content: '';
+  position: absolute;
+  inset: -12px -12px 0 0;
+  border-top: 2px solid rgba(228, 163, 0, 0.85);
+  border-right: 2px solid rgba(228, 163, 0, 0.85);
+  border-top-right-radius: 152px 122px;
+  pointer-events: none;
+}
+
+.curved-cream-panel h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.6vw, 3.2rem);
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+.curved-cream-panel p {
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--ink-muted);
+}
+
+.overlay-cards-right {
+  position: absolute;
+  right: 52px;
+  top: 52px;
+  bottom: 84px;
+  width: 40%;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.glass-cream-card {
+  background: rgba(252, 248, 240, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(228, 163, 0, 0.55);
+  border-radius: 20px;
+  padding: 18px 22px;
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.34);
+}
+
+.glass-cream-card .mini-time {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--crimson);
+  margin-bottom: 4px;
+}
+
+.glass-cream-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.glass-cream-card p {
+  font-size: 0.85rem;
+  line-height: 1.52;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   LAYOUT D — WIDE TOP ROUNDED PHOTO + CLEAN BOTTOM TEXT (Reference 00:30)
+   ========================================================================== */
+.layout-top-photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0 68px 74px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--cream);
+  z-index: 4;
+}
+
+.top-photo-shell {
+  width: 100%;
+  max-width: 1180px;
+  height: 50vh;
+  min-height: 310px;
+  max-height: 410px;
+  padding: 0 14px 14px;
+  border: 1.5px solid var(--gold-line);
+  border-top: none;
+  border-radius: 0 0 34px 34px;
+  margin-bottom: 24px;
+}
+
+.top-photo-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 0 0 24px 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-photo);
+}
+
+.top-photo-inner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.top-photo-badge {
+  position: absolute;
+  left: 24px;
+  bottom: 20px;
+  background: rgba(252, 248, 240, 0.94);
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(217, 155, 0, 0.5);
+}
+
+.top-photo-badge h2 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  color: var(--ink);
+}
+
+.food-bottom-grid {
+  width: 100%;
+  max-width: 1180px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.food-clean-col {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--cream-soft);
+  border: 1px solid rgba(217, 155, 0, 0.28);
+}
+
+.food-clean-col .region {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 5px;
+  display: block;
+}
+
+.food-clean-col h4 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+
+.food-clean-col p {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   LAYOUT G — CREAM SHOWCASE WITH DOUBLE-LINED PHOTO (Reference 01:05)
+   ========================================================================== */
+.layout-cream-showcase {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 48px 72px 76px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 44px;
+  align-items: center;
+  background: var(--cream);
+  z-index: 4;
+}
+
+.showcase-photo-frame {
+  position: relative;
+  width: 100%;
+  height: 470px;
+  max-height: 66vh;
+  padding: 14px;
+  border: 1.5px solid var(--gold-line);
+  border-radius: 30px;
+  background: var(--cream-soft);
+}
+
+.showcase-photo-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-photo);
+}
+
+.showcase-photo-inner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lixi-points-clean {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0 18px;
+}
+
+.lixi-row {
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--cream-soft);
+  border-left: 4px solid var(--crimson);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.lixi-row strong {
+  color: var(--ink);
+}
+
+.lixi-wishes-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.lixi-wish-chip {
+  background: linear-gradient(150deg, #C32630 0%, #961822 100%);
+  color: #FFFDF8;
+  border-radius: 16px;
+  padding: 15px 12px;
+  text-align: center;
+  box-shadow: 0 12px 24px -12px rgba(150, 24, 34, 0.45);
+}
+
+.lixi-wish-chip .seal {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+
+.lixi-wish-chip h4 {
+  font-size: 0.86rem;
+  color: #FFE79B;
+  margin-bottom: 3px;
+}
+
+.lixi-wish-chip p {
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: rgba(255, 253, 248, 0.86);
+}
+
+/* ==========================================================================
+   SLIDE 11 — CLEAN CREAM & GOLD THANK YOU
+   ========================================================================== */
+.layout-thankyou {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 64px;
+  background: var(--cream);
+  z-index: 4;
+}
+
+.thankyou-emblem {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: rgba(228, 163, 0, 0.16);
+  border: 1.5px solid var(--gold);
+  color: var(--gold-deep);
+  display: grid;
+  place-items: center;
+  margin-bottom: 24px;
+}
+
+.thankyou-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.8rem, 7.6vw, 6.4rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.04;
+  margin-bottom: 14px;
+}
+
+.thankyou-sub {
+  font-size: clamp(1.12rem, 1.6vw, 1.4rem);
+  color: var(--ink-muted);
+  margin-bottom: 28px;
+}
+
+.thankyou-divider {
+  width: 120px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 99px;
+  margin-bottom: 24px;
+}
+
+.thankyou-qa {
+  display: inline-block;
+  padding: 9px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   MINIMAL UNOBTRUSIVE NAVIGATION BAR
+   ========================================================================== */
+.hud-bar {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 65;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(27, 21, 16, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(240, 180, 24, 0.32);
+  color: #FFFDF8;
+  opacity: 0.65;
+  transition: opacity 0.25s ease;
+}
+
+.hud-bar:hover {
+  opacity: 1;
+}
+
+.hud-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #FFFDF8;
+  font-size: 0.88rem;
+  transition: background 0.2s ease;
+}
+
+.hud-btn:hover {
+  background: rgba(240, 180, 24, 0.24);
+}
+
+.hud-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.progress-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px;
+}
+
+.p-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(255, 253, 248, 0.34);
+  transition: all 0.3s var(--ease-expo);
+}
+
+.p-dot.active {
+  width: 24px;
+  background: var(--gold-bright);
+}
+
+.hud-counter {
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #FFE79B;
+  min-width: 46px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1060px) {
+  .layout-cover,
+  .layout-gold-split,
+  .layout-cream-showcase {
+    grid-template-columns: 1fr;
+    padding: 36px 28px 72px;
+    overflow-y: auto;
+  }
+  .cover-photo-wrap {
+    clip-path: none;
+    border-radius: 24px;
+    min-height: 320px;
+  }
+  .cover-gold-stroke { display: none; }
+  .floral-grid-4,
+  .food-bottom-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .photo-cards-3 {
+    grid-template-columns: 1fr;
+  }
+  .curved-cream-panel,
+  .overlay-cards-right {
+    position: static;
+    width: 100%;
+    border-radius: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morph-actor,
+  .slide,
+  .slide .reveal,
+  .slide .reveal-pop,
+  .slide .photo-cards-3 .gallery-card,
+  .slide .floral-grid-4 .floral-col,
+  .slide .food-bottom-grid .food-clean-col,
+  .slide .curved-cream-panel,
+  .top-progress-fill {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tết Nguyên Đán — Vietnamese Lunar New Year</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23F8F1E4'/%3E%3Cg fill='%23E4A300'%3E%3Ccircle cx='24' cy='14' r='7.5'/%3E%3Ccircle cx='24' cy='34' r='7.5'/%3E%3Ccircle cx='14' cy='24' r='7.5'/%3E%3Ccircle cx='34' cy='24' r='7.5'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='4.2' fill='%23B4232C'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./slides/part1.css" />
+  <link rel="stylesheet" href="./slides/part2.css" />
+  <link rel="stylesheet" href="./slides/part3.css" />
+  <link rel="stylesheet" href="./slides/part4.css" />
+</head>
+<body>
+  <!-- Geometric Floral & Cultural SVG Sprite Library (inspired by reference clean glyphs) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="ico-flower-4" viewBox="0 0 48 48" fill="currentColor">
+      <circle cx="24" cy="13" r="8"/>
+      <circle cx="24" cy="35" r="8"/>
+      <circle cx="13" cy="24" r="8"/>
+      <circle cx="35" cy="24" r="8"/>
+      <circle cx="24" cy="24" r="4.5" fill="#F8F1E4"/>
+    </symbol>
+    <symbol id="ico-flower-rings" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2">
+      <circle cx="24" cy="18" r="10"/>
+      <circle cx="24" cy="30" r="10"/>
+      <circle cx="18" cy="24" r="10"/>
+      <circle cx="30" cy="24" r="10"/>
+    </symbol>
+    <symbol id="ico-flower-sun" viewBox="0 0 48 48" fill="currentColor">
+      <path d="M24 4c2.8 0 4.5 3.6 3.5 6.8 2.6-2 6.6-1.2 7.8 1.5 1.2 2.6-.5 6-3.5 7 3.3.2 5.9 3.2 5.2 6.2-.7 3-4.2 4.4-7.3 3.3 2.1 2.5 1.3 6.5-1.4 7.8-2.6 1.2-6-.5-7-3.5-.3 3.3-3.2 5.9-6.2 5.2-3-.7-4.4-4.2-3.3-7.3-2.5 2.1-6.5 1.3-7.8-1.4-1.2-2.6.5-6 3.5-7-3.3-.2-5.9-3.2-5.2-6.2.7-3 4.2-4.4 7.3-3.3-2.1-2.5-1.3-6.5 1.4-7.8 2.6-1.2 6 .5 7 3.5C19.5 7.6 21.2 4 24 4Z"/>
+      <circle cx="24" cy="24" r="5" fill="#F8F1E4"/>
+    </symbol>
+    <symbol id="ico-flower-petals" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M24 8C29 14 29 20 24 24C19 20 19 14 24 8Z"/>
+      <path d="M24 40C29 34 29 28 24 24C19 28 19 34 24 40Z"/>
+      <path d="M8 24C14 19 20 19 24 24C20 29 14 29 8 24Z"/>
+      <path d="M40 24C34 19 28 19 24 24C28 29 34 29 40 24Z"/>
+      <path d="M12.7 12.7C19 14 22.5 17.5 24 24C17.5 22.5 14 19 12.7 12.7Z"/>
+      <path d="M35.3 35.3C29 34 25.5 30.5 24 24C30.5 25.5 34 29 35.3 35.3Z"/>
+      <path d="M35.3 12.7C34 19 30.5 22.5 24 24C25.5 17.5 29 14 35.3 12.7Z"/>
+      <path d="M12.7 35.3C14 29 17.5 25.5 24 24C22.5 30.5 19 34 12.7 35.3Z"/>
+    </symbol>
+    <symbol id="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.7 6.7 0 0 0 10.5 10.5Z"/>
+    </symbol>
+    <symbol id="ico-sunrise" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v3M5.2 6.8l2.1 2.1M18.8 6.8l-2.1 2.1M3 14h3M18 14h3"/>
+      <path d="M7 17a5 5 0 0 1 10 0"/>
+      <path d="M3 17h18M6 20.5h12"/>
+    </symbol>
+    <symbol id="ico-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="16" rx="2.5"/>
+      <path d="M16 3v4M8 3v4M3 10h18"/>
+      <circle cx="12" cy="15.5" r="2"/>
+    </symbol>
+  </svg>
+
+  <!-- Subtle Floating Spring Petals & Persistent Cross-Slide Morph Stage -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+  <div class="top-progress" aria-hidden="true"><div class="top-progress-fill" id="top-progress-fill"></div></div>
+  <div class="transition-shimmer" id="transition-shimmer" aria-hidden="true"></div>
+
+  <div class="morph-stage" id="morph-stage" aria-hidden="true">
+    <div class="morph-actor actor-backdrop" id="actor-backdrop"></div>
+    <div class="morph-actor actor-ring" id="actor-ring-lg"></div>
+    <div class="morph-actor actor-ring" id="actor-ring-sm"></div>
+    <div class="morph-actor actor-flower" id="actor-flower">
+      <svg><use href="#ico-flower-4"/></svg>
+    </div>
+    <div class="morph-actor actor-dot" id="actor-dot"></div>
+  </div>
+
+  <main class="deck" id="deck" aria-live="polite">
+
+    <!-- =================================================================
+         SLIDE 1: DIAGONAL SPLIT COVER (Museum-Grade Editorial Hero)
+         ================================================================= -->
+    <section class="slide bg-cream s1-slide active" data-transition="iris-bloom">
+      <div class="layout-cover s1-cover">
+        <div class="cover-left s1-left">
+          <div class="flower-brand s1-brand reveal" style="--d:0">
+            <span class="flower-badge s1-emblem" data-morph-id="brand-emblem">
+              <svg class="tet-icon"><use href="#ico-flower-4"/></svg>
+            </span>
+            <span class="s1-kicker-text" data-morph-id="section-kicker">Vietnamese Cultural Heritage</span>
+          </div>
+
+          <div class="s1-hairline reveal" style="--d:0" aria-hidden="true"></div>
+
+          <h1 class="cover-title s1-title reveal" style="--d:1" data-morph-id="section-title">
+            Tết Nguyên Đán
+            <span>Vietnamese Lunar New Year</span>
+          </h1>
+
+          <p class="cover-desc s1-desc reveal" style="--d:2" data-morph-id="section-lead">
+            Vietnam’s most cherished celebration of spring — honoring family reunion, ancestral gratitude, joyful customs, cuisine, and cultural identity.
+          </p>
+
+          <div class="s1-pill-row reveal" style="--d:3">
+            <span class="gold-pill s1-pill">
+              Tradition <span class="s1-pill-sep" aria-hidden="true">◆</span> Reunion <span class="s1-pill-sep" aria-hidden="true">◆</span> Renewal
+            </span>
+          </div>
+        </div>
+
+        <div class="cover-photo-wrap s1-media">
+          <video
+            class="clip-lantern-cover slide-video"
+            src="./assets/tet-clips.mp4"
+            poster="./assets/tet-hero.jpg"
+            data-start="0.2"
+            data-end="7.8"
+            muted
+            playsinline
+            preload="auto"
+          ></video>
+          <div class="s1-media-vignette" aria-hidden="true"></div>
+        </div>
+
+        <!-- Precision double-hairline golden accent framing the diagonal split -->
+        <svg class="cover-gold-stroke s1-stroke" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+          <polyline class="s1-stroke-main" points="633,0 859,468 762,900" fill="none" stroke="#E4A300" stroke-width="3" />
+          <polyline class="s1-stroke-echo" points="621,0 847,468 750,900" fill="none" stroke="rgba(217, 155, 0, 0.42)" stroke-width="1.25" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 2: WHEN IS TẾT NGUYÊN ĐÁN? (Marigold Left + Cream Fact Cards)
+         ================================================================= -->
+    <section class="slide bg-gold s2-slide" data-transition="push-depth">
+      <div class="layout-gold-split s2-split">
+        <div class="gold-split-left s2-left">
+          <div class="s2-kicker-row reveal" style="--d:0">
+            <span class="s2-emblem" data-morph-id="brand-emblem">
+              <svg class="tet-icon"><use href="#ico-flower-4"/></svg>
+            </span>
+            <span class="cream-pill s2-kicker" data-morph-id="section-kicker">01 • Date &amp; Calendar</span>
+          </div>
+
+          <h2 class="split-heading s2-heading reveal" style="--d:1" data-morph-id="section-title">
+            When Is
+            <span class="white-line">Tết Nguyên Đán?</span>
+          </h2>
+
+          <p class="split-lead s2-lead reveal" style="--d:2" data-morph-id="section-lead">
+            Officially beginning on the <strong>1st day of the 1st Lunar Month</strong> (<em>Mùng 1 Tháng Giêng</em>), Tết literally means the <em>“Feast of the First Morning of the First Day.”</em>
+          </p>
+
+          <div class="s2-lunar-note reveal" style="--d:3">
+            <p>
+              Rather than following a fixed Gregorian date, Tết moves gracefully with the moon and marks the spiritual start of a brand-new year.
+            </p>
+            <div class="s2-meta-tags">
+              <span>1st Lunar Day</span>
+              <span>Jan 21 – Feb 20</span>
+              <span>12-Year Cycle</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cream-fact-stack s2-cards">
+          <article class="cream-fact-card s2-card reveal" style="--d:1">
+            <div class="cream-fact-icon s2-icon">
+              <svg class="tet-icon"><use href="#ico-moon"/></svg>
+            </div>
+            <div class="s2-card-body">
+              <span class="s2-card-eyebrow">Solar Calendar Window</span>
+              <h3>Late January to Mid-February</h3>
+              <p>Because the Lunar Calendar tracks moon phases, Tết shifts every year on the solar calendar — always falling between <strong>January 21 and February 20</strong>.</p>
+            </div>
+            <span class="s2-card-num" aria-hidden="true">01</span>
+          </article>
+
+          <article class="cream-fact-card s2-card reveal" style="--d:2">
+            <div class="cream-fact-icon s2-icon">
+              <svg class="tet-icon"><use href="#ico-sunrise"/></svg>
+            </div>
+            <div class="s2-card-body">
+              <span class="s2-card-eyebrow">Seasonal Turning Point</span>
+              <h3>Arrival of Spring (<em>Lập Xuân</em>)</h3>
+              <p>Tết coincides with the return of spring, when pink peach blossoms open in Northern Vietnam and golden apricot flowers bloom across the South.</p>
+            </div>
+            <span class="s2-card-num" aria-hidden="true">02</span>
+          </article>
+
+          <article class="cream-fact-card s2-card reveal" style="--d:3">
+            <div class="cream-fact-icon s2-icon">
+              <svg class="tet-icon"><use href="#ico-calendar"/></svg>
+            </div>
+            <div class="s2-card-body">
+              <span class="s2-card-eyebrow">Sacred Animal Cycle</span>
+              <h3>12-Year Vietnamese Zodiac</h3>
+              <p>Each Lunar New Year welcomes a new animal sign from the 12-year zodiac cycle, bringing fresh fortune, vitality, and inspiration.</p>
+            </div>
+            <span class="s2-card-num" aria-hidden="true">03</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 3: WHEN IS TẾT CELEBRATED? (Marigold Top Banner + 4-Col Timeline)
+         ================================================================= -->
+    <section class="slide bg-cream s3-slide" data-transition="diagonal-wipe">
+      <div class="layout-header-band s3-band">
+        <header class="gold-top-banner s3-banner">
+          <div class="s3-banner-kicker-row reveal" style="--d:0">
+            <span class="s3-banner-emblem" data-morph-id="brand-emblem">
+              <svg class="tet-icon"><use href="#ico-flower-4"/></svg>
+            </span>
+            <div class="banner-kicker s3-kicker" data-morph-id="section-kicker">02 • Celebration Timeline</div>
+          </div>
+          <h2 class="banner-title s3-title reveal" style="--d:0" data-morph-id="section-title">When Is Tết Celebrated?</h2>
+        </header>
+
+        <div class="band-body s3-body">
+          <div class="s3-timeline-wrap">
+            <div class="s3-track-line" aria-hidden="true"></div>
+
+            <div class="floral-grid-4 s3-grid">
+              <article class="floral-col s3-stage">
+                <div class="s3-node-row">
+                  <span class="s3-node" aria-hidden="true"></span>
+                  <span class="s3-step-num">01</span>
+                </div>
+                <span class="timeline-step-tag s3-tag">23rd • 12th Month</span>
+                <h3>Kitchen Gods’ Day</h3>
+                <p>Families perform the <em>Ông Công Ông Táo</em> farewell ritual and release golden carp, officially kicking off the festive season.</p>
+              </article>
+
+              <article class="floral-col s3-stage">
+                <div class="s3-node-row">
+                  <span class="s3-node" aria-hidden="true"></span>
+                  <span class="s3-step-num">02</span>
+                </div>
+                <span class="timeline-step-tag s3-tag">27th – 30th Eve</span>
+                <h3>Year-End &amp; Eve</h3>
+                <p>Peak preparations: flower markets, decorating homes, wrapping <em>Bánh Chưng</em>, the <em>Tất Niên</em> dinner, and midnight <em>Giao Thừa</em>.</p>
+              </article>
+
+              <article class="floral-col s3-stage s3-stage-featured">
+                <div class="s3-node-row">
+                  <span class="s3-node s3-node-crimson" aria-hidden="true"></span>
+                  <span class="s3-step-num s3-step-crimson">03</span>
+                </div>
+                <span class="timeline-step-tag s3-tag s3-tag-crimson">Days 1 – 3</span>
+                <h3>Three Main Days</h3>
+                <p>The heart of the holiday dedicated to ancestral offerings, first-footing, pagoda visits, lucky money, and visiting loved ones.</p>
+              </article>
+
+              <article class="floral-col s3-stage">
+                <div class="s3-node-row">
+                  <span class="s3-node" aria-hidden="true"></span>
+                  <span class="s3-step-num">04</span>
+                </div>
+                <span class="timeline-step-tag s3-tag">Day 7 – Day 15</span>
+                <h3>Spring Closing</h3>
+                <p>Day 7 marks <em>Hạ Nêu</em> as daily work resumes, while spring festivals continue through the First Full Moon (<em>Tết Nguyên Tiêu</em>).</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="proverb-row s3-proverb-row reveal" style="--d:2" data-morph-id="band-accent-footer">
+            <div class="proverb-chip s3-proverb-chip">
+              <div class="proverb-day s3-day-1">D1</div>
+              <div>
+                <strong>Day 1 — Father’s Side</strong>
+                <span><em>“Mùng 1 Tết Cha”</em> — paternal family reunion</span>
+              </div>
+            </div>
+            <div class="proverb-chip s3-proverb-chip">
+              <div class="proverb-day s3-day-2">D2</div>
+              <div>
+                <strong>Day 2 — Mother’s Side</strong>
+                <span><em>“Mùng 2 Tết Mẹ”</em> — maternal relatives</span>
+              </div>
+            </div>
+            <div class="proverb-chip s3-proverb-chip">
+              <div class="proverb-day s3-day-3">D3</div>
+              <div>
+                <strong>Day 3 — Teachers</strong>
+                <span><em>“Mùng 3 Tết Thầy”</em> — gratitude to educators</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 4: THE DEEP MEANING OF TẾT (Marigold Banner + Floral Pillars)
+         ================================================================= -->
+    <section class="slide bg-cream s4-slide" data-transition="morph-slide">
+      <div class="layout-header-band s4-band">
+        <header class="gold-top-banner s4-banner">
+          <div class="s4-banner-kicker-row reveal" style="--d:0">
+            <span class="s4-banner-emblem" data-morph-id="brand-emblem">
+              <svg class="tet-icon"><use href="#ico-flower-4"/></svg>
+            </span>
+            <div class="banner-kicker s4-kicker" data-morph-id="section-kicker">03 • Core Significance</div>
+          </div>
+          <h2 class="banner-title s4-title reveal" style="--d:0" data-morph-id="section-title">The Deep Meaning of Tết</h2>
+        </header>
+
+        <div class="band-body s4-body">
+          <div class="floral-grid-4 s4-grid">
+            <article class="floral-col s4-pillar">
+              <div class="s4-pillar-top">
+                <div class="s4-glyph-halo">
+                  <svg class="floral-glyph s4-glyph-1"><use href="#ico-flower-4"/></svg>
+                </div>
+                <span class="s4-roman">I • Kinship</span>
+              </div>
+              <h3>Family Reunion</h3>
+              <p>No matter how far Vietnamese people travel for study or work, Tết calls everyone home to gather warmly around the family table.</p>
+            </article>
+
+            <article class="floral-col s4-pillar">
+              <div class="s4-pillar-top">
+                <div class="s4-glyph-halo">
+                  <svg class="floral-glyph s4-glyph-2"><use href="#ico-flower-rings"/></svg>
+                </div>
+                <span class="s4-roman">II • Heritage</span>
+              </div>
+              <h3>Ancestral Gratitude</h3>
+              <p>Guided by <em>“When drinking water, remember its source,”</em> families light incense to honor grandparents, parents, and forebears.</p>
+            </article>
+
+            <article class="floral-col s4-pillar">
+              <div class="s4-pillar-top">
+                <div class="s4-glyph-halo">
+                  <svg class="floral-glyph s4-glyph-3"><use href="#ico-flower-sun"/></svg>
+                </div>
+                <span class="s4-roman">III • Spring</span>
+              </div>
+              <h3>Renewal &amp; Hope</h3>
+              <p>A joyful spiritual reset — leaving past worries behind to welcome the new year with optimism, good health, peace, and prosperity.</p>
+            </article>
+
+            <article class="floral-col s4-pillar">
+              <div class="s4-pillar-top">
+                <div class="s4-glyph-halo">
+                  <svg class="floral-glyph s4-glyph-4"><use href="#ico-flower-petals"/></svg>
+                </div>
+                <span class="s4-roman">IV • Legacy</span>
+              </div>
+              <h3>Cultural Identity</h3>
+              <p>Every blossom, recipe, and blessing weaves generations together, keeping Vietnam’s living heritage vibrant around the world.</p>
+            </article>
+          </div>
+
+          <blockquote class="meaning-quote s4-quote reveal" style="--d:2" data-morph-id="band-accent-footer">
+            <span class="s4-quote-mark" aria-hidden="true">“</span>
+            <span class="s4-quote-text">Tết is not merely a date on the calendar — it is the place every Vietnamese heart returns to.</span>
+            <span class="s4-quote-mark s4-quote-close" aria-hidden="true">”</span>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 5: KEY ACTIVITIES — PREPARATIONS (Marigold Gallery Stage)
+         ================================================================= -->
+    <section class="slide bg-gold s5-slide" data-transition="push-depth">
+      <svg class="deco-arc s5-arc-tr" viewBox="0 0 340 340" fill="none" aria-hidden="true">
+        <circle cx="220" cy="120" r="190" stroke="rgba(255,250,238,0.42)" stroke-width="1.5"/>
+        <circle cx="220" cy="120" r="142" stroke="rgba(255,250,238,0.22)" stroke-width="1" stroke-dasharray="4 8"/>
+      </svg>
+
+      <div class="layout-gallery-3 s5-stage">
+        <header class="gallery-header s5-header">
+          <div class="s5-heading-group">
+            <div class="s5-eyebrow">
+              <span class="flower-badge s5-emblem" data-morph-id="brand-emblem">
+                <svg class="tet-icon"><use href="#ico-flower-4"/></svg>
+              </span>
+              <span class="cream-pill s5-kicker" data-morph-id="section-kicker">04 • Key Activities · Part 1</span>
+            </div>
+            <h2 class="s5-title" data-morph-id="section-title">Joyful Preparations Before <em>Tết</em></h2>
+          </div>
+
+          <p class="s5-lead reveal" style="--d:0">
+            Festive energy sweeps across Vietnam in the final week of the lunar year — from the Kitchen Gods’ farewell to bustling flower markets and overnight cake fires.
+          </p>
+        </header>
+
+        <div class="photo-cards-3 s5-cards reveal-pop" style="--d:1">
+          <!-- Card 1: Live looping hanging red Tet charms video + Flower Market fallback -->
+          <article class="gallery-card s5-card">
+            <div class="s5-photo-frame">
+              <div class="gallery-photo s5-photo">
+                <img
+                  class="ken-burns s5-media-img"
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Ch%E1%BB%A3_hoa_t%E1%BA%BFt.jpg?width=1000"
+                  alt="Vibrant Vietnamese Tet flower market"
+                  loading="lazy"
+                  data-fallback="./assets/tet-hero.jpg"
+                />
+                <video
+                  class="clip-crop-left slide-video seeking-hide s5-media-video"
+                  data-src="./assets/tet-clips.mp4#t=40.8,51.5"
+                  data-start="40.8"
+                  data-end="51.5"
+                  muted
+                  playsinline
+                  preload="none"
+                ></video>
+                <span class="s5-step-pill"><span class="s5-step-num">01</span> Home &amp; Markets</span>
+              </div>
+            </div>
+
+            <div class="gallery-caption-box s5-caption">
+              <div class="s5-caption-accent" aria-hidden="true"></div>
+              <strong>Decorating Homes &amp; Lucky Charms</strong>
+              <span>Families thoroughly clean their homes to sweep away old misfortune, hang crimson lucky charms, and stroll vibrant spring flower markets.</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Golden Apricot Blossoms -->
+          <article class="gallery-card s5-card">
+            <div class="s5-photo-frame">
+              <div class="gallery-photo s5-photo">
+                <img
+                  class="ken-burns s5-media-img"
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Hoa_mai.jpg?width=1000"
+                  alt="Golden apricot blossoms for Tet"
+                  loading="lazy"
+                  data-fallback="./assets/tet-hero.jpg"
+                />
+                <span class="s5-step-pill"><span class="s5-step-num">02</span> Blossoms &amp; Altar</span>
+              </div>
+            </div>
+
+            <div class="gallery-caption-box s5-caption">
+              <div class="s5-caption-accent" aria-hidden="true"></div>
+              <strong>Spring Blossoms &amp; Five-Fruit Tray</strong>
+              <span>After <em>Ông Công Ông Táo</em>, homes bloom with Northern peach blossoms, Southern golden <em>Hoa Mai</em>, and the symbolic <em>Mâm Ngũ Quả</em>.</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Wrapping Banh Chung & Tat Nien -->
+          <article class="gallery-card s5-card">
+            <div class="s5-photo-frame">
+              <div class="gallery-photo s5-photo">
+                <img
+                  class="ken-burns s5-media-img"
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Banh_chung_vuong.jpg?width=1000"
+                  alt="Traditional square Banh Chung wrapped in green dong leaves"
+                  loading="lazy"
+                  data-fallback="./assets/tet-feast.jpg"
+                />
+                <span class="s5-step-pill"><span class="s5-step-num">03</span> Hearth &amp; Feast</span>
+              </div>
+            </div>
+
+            <div class="gallery-caption-box s5-caption">
+              <div class="s5-caption-accent" aria-hidden="true"></div>
+              <strong>Wrapping <em>Bánh Chưng</em> &amp; <em>Tất Niên</em></strong>
+              <span>Generations gather to wrap square sticky rice cakes, tend the simmering pot overnight, and share the warm Year-End Reunion Dinner.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 6: NEW YEAR'S EVE & FIRST DAYS (Full-Bleed Fireworks + Curved Cream Panel)
+         ================================================================= -->
+    <section class="slide s6-slide" data-transition="iris-bloom">
+      <div class="layout-fullbleed-overlay s6-stage">
+        <img
+          class="fullbleed-bg ken-burns s6-bg-img"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Ban_phao_hoa_giao_thua_,_2015._Saigon_vietnam_-_panoramio.jpg?width=1400"
+          alt="New Year's Eve fireworks over Ho Chi Minh City, Vietnam"
+          loading="lazy"
+          data-fallback="./assets/tet-hero.jpg"
+        />
+        <video
+          class="fullbleed-bg slide-video s6-bg-video"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Fireworks.webm"
+          poster="https://commons.wikimedia.org/wiki/Special:FilePath/Ban_phao_hoa_giao_thua_,_2015._Saigon_vietnam_-_panoramio.jpg?width=1400"
+          data-start="2"
+          data-end="24"
+          muted
+          loop
+          playsinline
+          preload="none"
+        ></video>
+        <div class="fullbleed-tint s6-tint" aria-hidden="true"></div>
+
+        <!-- Organic curved bottom-left cream panel with double golden border -->
+        <div class="curved-cream-panel s6-panel">
+          <div class="flower-brand s6-eyebrow">
+            <span class="flower-badge s6-emblem" data-morph-id="brand-emblem">
+              <svg class="tet-icon"><use href="#ico-flower-4"/></svg>
+            </span>
+            <span class="s6-kicker" data-morph-id="section-kicker">04 • Key Activities · Part 2</span>
+          </div>
+
+          <h2 class="s6-title" data-morph-id="section-title">
+            New Year’s Eve &amp;
+            <span class="s6-title-accent">First-Day Traditions</span>
+          </h2>
+
+          <p class="s6-lead reveal" style="--d:1">
+            As midnight strikes across Vietnam, sacred ceremonies, brilliant fireworks, and warm blessings welcome peace, harmony, and renewal for the year ahead.
+          </p>
+
+          <div class="s6-cadence reveal" style="--d:2" aria-label="Festive cadence">
+            <span class="s6-cadence-chip">Sacred Midnight</span>
+            <span class="s6-cadence-dot" aria-hidden="true"></span>
+            <span class="s6-cadence-chip">First Blessing</span>
+            <span class="s6-cadence-dot" aria-hidden="true"></span>
+            <span class="s6-cadence-chip">Spring Renewal</span>
+          </div>
+        </div>
+
+        <!-- Three luminous frosted-ivory right cards -->
+        <div class="overlay-cards-right s6-cards">
+          <article class="glass-cream-card s6-card reveal" style="--d:1">
+            <div class="s6-card-icon" aria-hidden="true">
+              <svg class="tet-icon"><use href="#ico-moon"/></svg>
+            </div>
+            <div class="s6-card-body">
+              <span class="mini-time s6-time">Midnight • <em>Giao Thừa</em></span>
+              <h3>New Year’s Eve Ritual &amp; Fireworks</h3>
+              <p>Families offer incense outdoors and indoors to bid farewell to the old year as dazzling fireworks illuminate skies from Hanoi to Saigon.</p>
+            </div>
+          </article>
+
+          <article class="glass-cream-card s6-card reveal" style="--d:2">
+            <div class="s6-card-icon" aria-hidden="true">
+              <svg class="tet-icon"><use href="#ico-sunrise"/></svg>
+            </div>
+            <div class="s6-card-body">
+              <span class="mini-time s6-time">First Moment • Day 1</span>
+              <h3>First-Footing (<em>Xông Đất</em>)</h3>
+              <p>The first visitor to cross the threshold is believed to shape the home’s fortune all year, so hosts invite someone kind, joyful, and auspicious.</p>
+            </div>
+          </article>
+
+          <article class="glass-cream-card s6-card reveal" style="--d:3">
+            <div class="s6-card-icon" aria-hidden="true">
+              <svg class="tet-icon"><use href="#ico-flower-petals"/></svg>
+            </div>
+            <div class="s6-card-body">
+              <span class="mini-time s6-time">Days 1 – 3 • Spring Visits</span>
+              <h3>Pagodas, Calligraphy &amp; Visiting Family</h3>
+              <p>People pray for peace at pagodas, receive lucky calligraphy (<em>Phúc, Lộc, Thọ, An</em>), and visit relatives, teachers, and neighbors to exchange wishes.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 7: TRADITIONAL FOODS (Wide Top Framed Photo + Editorial Grid)
+         ================================================================= -->
+    <section class="slide bg-cream slide-s7" data-transition="curtain-drop">
+      <div class="layout-top-photo s7-layout">
+        <div class="top-photo-shell s7-photo-shell reveal-pop" style="--d:0" data-morph-id="hero-frame">
+          <div class="top-photo-inner s7-photo-inner">
+            <img
+              class="ken-burns s7-feast-img"
+              src="./assets/tet-feast.jpg"
+              alt="Traditional Vietnamese Tết feast with Bánh Chưng, Bánh Tét, braised pork, pickled shallots, and candied fruit"
+            />
+            <div class="s7-photo-vignette" aria-hidden="true"></div>
+
+            <div class="s7-region-pill" aria-hidden="true">
+              <span class="s7-pill-dot"></span>
+              <span>North · Central · South</span>
+            </div>
+
+            <div class="top-photo-badge s7-title-badge">
+              <div class="banner-kicker s7-kicker" data-morph-id="section-kicker">05 • Traditional Cuisine</div>
+              <h2 class="s7-title" data-morph-id="section-title">Traditional Tết Foods Across Three Regions</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="food-bottom-grid s7-food-grid reveal" style="--d:1">
+          <article class="food-clean-col s7-food-card">
+            <div class="s7-card-head">
+              <span class="s7-culinary-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="3"/>
+                  <path d="M4 12h16M12 4v16"/>
+                  <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              <span class="region s7-region">Iconic Centerpiece</span>
+            </div>
+            <h4><em>Bánh Chưng</em> &amp; <em>Bánh Tét</em></h4>
+            <p>Square (North) and cylindrical (Central &amp; South) cakes of sticky rice, mung bean, and pork in <em>dong</em> leaves — honoring Earth and ancestors.</p>
+            <div class="s7-card-footer">
+              <span>Earth &amp; Ancestry</span>
+            </div>
+          </article>
+
+          <article class="food-clean-col s7-food-card">
+            <div class="s7-card-head">
+              <span class="s7-culinary-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 12h16a8 8 0 0 1-16 0Z"/>
+                  <path d="M8 20h8"/>
+                  <path d="M10 9l7-5M13 10l6-3"/>
+                </svg>
+              </span>
+              <span class="region s7-region">Northern Vietnam</span>
+            </div>
+            <h4>Jellied Meat &amp; <em>Dưa Hành</em></h4>
+            <p>Silky jellied pork (<em>Thịt Đông</em>), fragrant pork sausage (<em>Giò Lụa</em>), crispy spring rolls, bamboo shoot soup, and tangy pickled onions.</p>
+            <div class="s7-card-footer">
+              <span>Winter Harmony</span>
+            </div>
+          </article>
+
+          <article class="food-clean-col s7-food-card">
+            <div class="s7-card-head">
+              <span class="s7-culinary-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 11h14v3a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-3Z"/>
+                  <path d="M3 11h18"/>
+                  <path d="M9 7c0-1 .7-1.6 1.2-2.2M14 7c0-1 .7-1.6 1.2-2.2"/>
+                </svg>
+              </span>
+              <span class="region s7-region">Southern &amp; Central</span>
+            </div>
+            <h4><em>Thịt Kho Tàu</em> &amp; <em>Khổ Qua</em></h4>
+            <p>Caramelized pork and eggs braised in coconut water, crisp pickled shallots (<em>Củ Kiệu</em>), and bitter melon soup wishing past hardships away.</p>
+            <div class="s7-card-footer">
+              <span>Abundance &amp; Renewal</span>
+            </div>
+          </article>
+
+          <article class="food-clean-col s7-food-card">
+            <div class="s7-card-head">
+              <span class="s7-culinary-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 3 19 7 19 15 12 19 5 15 5 7 12 3"/>
+                  <circle cx="12" cy="11" r="2.6"/>
+                  <path d="M12 3v5.4M19 7l-4.7 2.7M19 15l-4.7-2.7M12 19v-5.4M5 15l4.7-2.7M5 7l4.7 2.7"/>
+                </svg>
+              </span>
+              <span class="region s7-region">Welcoming Guests</span>
+            </div>
+            <h4>Tết Sweet Box &amp; Lotus Tea</h4>
+            <p>Red lacquer trays of candied coconut, ginger, lotus seeds (<em>Mứt Tết</em>), and roasted watermelon seeds served alongside fragrant lotus tea.</p>
+            <div class="s7-card-footer">
+              <span>Warm Hospitality</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 8: TRADITIONAL ATTIRE (Marigold Split + Double-Framed Áo Dài)
+         ================================================================= -->
+    <section class="slide bg-gold slide-s8" data-transition="diagonal-wipe">
+      <div class="layout-gold-split s8-split">
+        <div class="gold-split-left s8-left">
+          <div class="reveal" style="--d:0">
+            <span class="cream-pill s8-kicker" data-morph-id="section-kicker">06 • Festive Attire</span>
+          </div>
+
+          <h2 class="split-heading s8-title reveal" style="--d:1" data-morph-id="section-title">
+            Traditional Attire
+            <span class="white-line s8-subtitle">The Grace of <em>Áo Dài</em></span>
+          </h2>
+
+          <div class="s8-editorial-rule reveal" style="--d:1" aria-hidden="true"></div>
+
+          <div class="attire-bullets s8-highlights reveal" style="--d:2">
+            <div class="attire-bullet s8-highlight-card">
+              <span class="s8-highlight-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l1.9 4.7L19 9.5l-4.1 3.3 1.3 5.2L12 15.2 7.8 18l1.3-5.2L5 9.5l5.1-1.8L12 3Z"/>
+                </svg>
+              </span>
+              <div class="s8-highlight-text">
+                <strong>New Clothes on Day 1</strong>
+                <p>Crisp new outfits worn on the first morning welcome fresh positive energy, abundance, and joy for the entire year ahead.</p>
+              </div>
+            </div>
+
+            <div class="attire-bullet s8-highlight-card">
+              <span class="s8-highlight-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 4c2.6 2.8 4 5.8 4 8.6a4 4 0 0 1-8 0C8 9.8 9.4 6.8 12 4Z"/>
+                  <path d="M12 16.6c-3.2-.2-6-2.3-7.2-5.4 2.5-.4 4.8.4 6.4 2"/>
+                  <path d="M12 16.6c3.2-.2 6-2.3 7.2-5.4-2.5-.4-4.8.4-6.4 2"/>
+                  <path d="M8 20h8"/>
+                </svg>
+              </span>
+              <div class="s8-highlight-text">
+                <strong>Traditional &amp; Modern <em>Áo Dài</em></strong>
+                <p>Vietnam’s national silk and brocade dress — worn proudly by women, men, and children adorned with lotus and blossom motifs.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="color-pills-row s8-swatches reveal" style="--d:3">
+            <article class="color-pill-card s8-swatch-card">
+              <div class="s8-swatch-ring">
+                <div class="dot s8-swatch-dot s8-swatch-red"></div>
+              </div>
+              <strong>Red</strong>
+              <span>Good luck &amp; joy</span>
+            </article>
+
+            <article class="color-pill-card s8-swatch-card">
+              <div class="s8-swatch-ring">
+                <div class="dot s8-swatch-dot s8-swatch-gold"></div>
+              </div>
+              <strong>Gold</strong>
+              <span>Wealth &amp; warmth</span>
+            </article>
+
+            <article class="color-pill-card s8-swatch-card">
+              <div class="s8-swatch-ring">
+                <div class="dot s8-swatch-dot s8-swatch-dual"></div>
+              </div>
+              <strong>Green &amp; Pink</strong>
+              <span>Fresh vitality</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="framed-photo-gold s8-showcase-frame reveal-pop" style="--d:2" data-morph-id="hero-frame">
+          <div class="photo-inner s8-photo-inner">
+            <img
+              class="ken-burns s8-attire-img"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Tet_(242856447).jpeg?width=1100"
+              alt="Vietnamese red Áo Dài with golden apricot blossoms during Tết"
+              loading="lazy"
+              data-fallback="./assets/tet-hero.jpg"
+            />
+            <div class="s8-photo-scrim" aria-hidden="true"></div>
+            <div class="s8-photo-caption">
+              <span class="s8-caption-dot" aria-hidden="true"></span>
+              <span>Crimson Silk <em>Áo Dài</em> · Golden Apricot Blossoms</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 9: LUCKY MONEY / LÌ XÌ (Warm Cream Editorial Showcase)
+         ================================================================= -->
+    <section class="slide bg-cream s9-slide" data-transition="push-depth">
+      <svg class="deco-arc" style="top:-80px; right:-60px; width:360px; height:360px;" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+        <circle cx="240" cy="110" r="210" stroke="rgba(217,155,0,0.34)" stroke-width="1.5"/>
+      </svg>
+
+      <div class="layout-cream-showcase s9-layout">
+        <div class="s9-content">
+          <div class="flower-brand s9-brand reveal" style="--d:0">
+            <span class="flower-badge s9-emblem" data-morph-id="brand-emblem">
+              <svg class="tet-icon"><use href="#ico-flower-4"/></svg>
+            </span>
+            <span class="s9-kicker" data-morph-id="section-kicker">07 • Blessings in Red</span>
+          </div>
+
+          <h2 class="split-heading s9-title reveal" style="--d:1" data-morph-id="section-title">
+            Lucky Money <span class="crimson-line">(Lì Xì)</span>
+          </h2>
+
+          <div class="lixi-points-clean s9-points reveal" style="--d:2">
+            <div class="lixi-row s9-point">
+              <span class="s9-point-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Origin &amp; Meaning:</strong> Rooted in <em>“lợi thị”</em> (receiving good fortune), the red envelope symbolizes happiness, good luck, and protection.
+              </div>
+            </div>
+            <div class="lixi-row s9-point">
+              <span class="s9-point-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Heart Over Amount:</strong> Sealing crisp bills inside expresses that <strong>sincere wishes matter far more than the monetary amount</strong>.
+              </div>
+            </div>
+            <div class="lixi-row s9-point">
+              <span class="s9-point-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Polite Two-Hand Etiquette:</strong> Give and receive with <strong>both hands</strong>, share a warm greeting, and wait until later to open the envelope.
+              </div>
+            </div>
+          </div>
+
+          <div class="lixi-wishes-3 s9-wishes reveal" style="--d:3">
+            <article class="lixi-wish-chip s9-wish-card">
+              <span class="seal s9-seal">Phúc</span>
+              <h4>For Children</h4>
+              <p>Health, joyful growth &amp; academic success</p>
+            </article>
+            <article class="lixi-wish-chip s9-wish-card">
+              <span class="seal s9-seal">Thọ</span>
+              <h4>For Elders</h4>
+              <p>Honoring parents &amp; grandparents with longevity</p>
+            </article>
+            <article class="lixi-wish-chip s9-wish-card">
+              <span class="seal s9-seal">Lộc</span>
+              <h4>For Friends</h4>
+              <p>Wishing career breakthroughs &amp; prosperity</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="showcase-photo-frame s9-showcase-frame reveal-pop" style="--d:2" data-morph-id="hero-frame">
+          <div class="showcase-photo-inner s9-showcase-inner">
+            <img
+              class="ken-burns"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/LiXi.jpg?width=1100"
+              alt="Traditional Vietnamese red lucky money envelopes (Li Xi)"
+              loading="lazy"
+              data-fallback="./assets/tet-hero.jpg"
+            />
+            <video
+              class="clip-crop-center slide-video seeking-hide s9-lixi-video"
+              data-src="./assets/tet-clips.mp4#t=40.8,51.5"
+              data-start="40.8"
+              data-end="51.5"
+              muted
+              playsinline
+              preload="none"
+            ></video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 10: TRADITIONAL FOLK GAMES & SPRING FESTIVALS (Marigold Gallery)
+         ================================================================= -->
+    <section class="slide bg-gold s10-slide" data-transition="diagonal-wipe">
+      <svg class="deco-arc" style="left:-80px; bottom:-80px; width:340px; height:340px;" viewBox="0 0 340 340" fill="none" aria-hidden="true">
+        <circle cx="110" cy="230" r="190" stroke="rgba(255,250,238,0.42)" stroke-width="1.5"/>
+      </svg>
+
+      <div class="layout-gallery-3 s10-layout">
+        <div class="gallery-header s10-header reveal" style="--d:0">
+          <div class="s10-title-group">
+            <div class="s10-kicker-row">
+              <span class="s10-emblem" data-morph-id="brand-emblem">
+                <svg class="tet-icon"><use href="#ico-flower-4"/></svg>
+              </span>
+              <span class="cream-pill s10-kicker" data-morph-id="section-kicker">08 • Festival Joy</span>
+            </div>
+            <h2 class="s10-title" data-morph-id="section-title">Traditional Folk Games &amp; Spring Festivals</h2>
+          </div>
+          <p class="s10-lead">Bringing families and communities off their screens to share real laughter, teamwork, and timeless childhood memories.</p>
+        </div>
+
+        <div class="photo-cards-3 s10-cards reveal-pop" style="--d:1">
+          <article class="gallery-card s10-card">
+            <div class="gallery-photo s10-photo">
+              <img
+                class="ken-burns"
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/BAN_BAU_CUA.png?width=900"
+                alt="Traditional Bau Cua Tom Ca game board"
+                loading="lazy"
+                data-fallback="./assets/tet-feast.jpg"
+              />
+            </div>
+            <div class="gallery-caption-box s10-caption">
+              <strong>Bầu Cua Tôm Cá</strong>
+              <span>Beloved family dice game with six playful symbols uniting grandparents, parents, and children in cheerful laughter.</span>
+            </div>
+          </article>
+
+          <article class="gallery-card s10-card s10-card-featured">
+            <div class="gallery-photo s10-photo" data-morph-id="hero-frame">
+              <img
+                class="ken-burns"
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%BAa_l%C3%A2n_trong_l%E1%BB%85_h%E1%BB%99i_l%C3%A0ng_Tri%E1%BB%81u_Kh%C3%BAc_-_panoramio_(1).jpg?width=1000"
+                alt="Vietnamese Lion Dance at a spring village festival"
+                loading="lazy"
+                data-fallback="./assets/tet-hero.jpg"
+              />
+              <video
+                class="clip-video slide-video"
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Lion_dance_in_Shikina-en.webm"
+                poster="https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%BAa_l%C3%A2n_trong_l%E1%BB%85_h%E1%BB%99i_l%C3%A0ng_Tri%E1%BB%81u_Kh%C3%BAc_-_panoramio_(1).jpg?width=1000"
+                data-start="3"
+                data-end="25"
+                muted
+                loop
+                playsinline
+                preload="none"
+              ></video>
+            </div>
+            <div class="gallery-caption-box s10-caption">
+              <strong>Lion &amp; Dragon Dance</strong>
+              <span>Thunderous drums and acrobatic <em>Múa Lân – Sư – Rồng</em> performances celebrating spring energy and prosperity.</span>
+            </div>
+          </article>
+
+          <article class="gallery-card s10-card">
+            <div class="gallery-photo s10-photo">
+              <img
+                class="ken-burns"
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/B%E1%BB%8Bt_m%E1%BA%AFt_%C4%91%E1%BA%ADp_ni%C3%AAu_-_H%E1%BB%99i_Lim,_B%E1%BA%AFc_Ninh.JPG?width=1000"
+                alt="Blindfolded clay pot smashing traditional folk game at Hoi Lim festival in Vietnam"
+                loading="lazy"
+                data-fallback="./assets/tet-hero.jpg"
+              />
+            </div>
+            <div class="gallery-caption-box s10-caption">
+              <strong>Pot Smashing, Tug of War &amp; Swings</strong>
+              <span>Lively village fair competitions — blindfolded pot smashing, tug of war, sack races, bamboo swings, and Human Chess.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 11: CLEAN MINIMAL THANK YOU SLIDE
+         ================================================================= -->
+    <section class="slide bg-cream s11-slide" data-transition="iris-bloom">
+      <svg class="deco-arc" style="top:-90px; left:-90px; width:420px; height:420px;" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+        <circle cx="150" cy="150" r="240" stroke="rgba(217,155,0,0.32)" stroke-width="1.5"/>
+      </svg>
+      <svg class="deco-arc" style="bottom:-90px; right:-90px; width:420px; height:420px;" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+        <circle cx="270" cy="270" r="240" stroke="rgba(217,155,0,0.32)" stroke-width="1.5"/>
+      </svg>
+
+      <div class="layout-thankyou s11-layout">
+        <div class="thankyou-emblem s11-emblem reveal" style="--d:0" data-morph-id="brand-emblem">
+          <svg class="s11-emblem-svg" aria-hidden="true"><use href="#ico-flower-4"/></svg>
+        </div>
+        <h2 class="thankyou-title s11-title reveal" style="--d:1" data-morph-id="section-title">Thank You</h2>
+        <p class="thankyou-sub s11-sub reveal" style="--d:2">for listening to our presentation</p>
+        <div class="thankyou-divider s11-divider reveal" style="--d:3" aria-hidden="true"></div>
+        <span class="thankyou-qa s11-qa reveal" style="--d:4" data-morph-id="section-kicker">Questions &amp; Discussion</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Unobtrusive Slide Navigation -->
+  <nav class="hud-bar" aria-label="Slide navigation">
+    <button class="hud-btn" id="btn-prev" title="Previous Slide (←)" aria-label="Previous Slide">←</button>
+    <div class="progress-dots" id="progress-dots"></div>
+    <span class="hud-counter" id="slide-counter">01 / 11</span>
+    <button class="hud-btn" id="btn-next" title="Next Slide (→ / Space)" aria-label="Next Slide">→</button>
+    <button class="hud-btn" id="btn-fullscreen" title="Fullscreen (F)" aria-label="Toggle Fullscreen">⛶</button>
+  </nav>
+
+  <script src="./script.js"></script>
+</body>
+</html>

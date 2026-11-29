@@ -1,0 +1,431 @@
+/* ==========================================================================
+   PART 4 — SCOPED STYLES FOR SLIDES 9, 10 & 11
+   Warm Cream (#F8F1E4) + Sunny Marigold Gold (#E4A300) + Crimson (#B4232C)
+   Outer slide surfaces remain transparent so the persistent Morph Stage shines.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   SLIDE 9 — LUCKY MONEY (LÌ XÌ) EDITORIAL SHOWCASE
+   -------------------------------------------------------------------------- */
+.s9-layout {
+  padding: 44px 72px 84px;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 46px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.s9-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.s9-brand {
+  gap: 11px;
+}
+
+.s9-emblem {
+  width: 36px;
+  height: 36px;
+  border: 1.25px solid rgba(217, 155, 0, 0.45);
+  box-shadow: 0 6px 16px -8px rgba(196, 137, 0, 0.4);
+}
+
+.s9-kicker {
+  display: inline-block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.s9-title {
+  margin-top: 10px;
+  font-size: clamp(2.45rem, 3.85vw, 3.45rem);
+  line-height: 1.1;
+  width: fit-content;
+}
+
+.s9-title .crimson-line {
+  display: inline;
+  margin-left: 6px;
+}
+
+.s9-points {
+  gap: 11px;
+  margin: 18px 0 18px;
+}
+
+.s9-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 18px;
+  border-radius: 15px;
+  background: rgba(252, 248, 240, 0.94);
+  border: 1px solid rgba(217, 155, 0, 0.24);
+  border-left: 4px solid var(--crimson);
+  box-shadow: 0 10px 24px -16px rgba(38, 25, 8, 0.16);
+  font-size: 0.89rem;
+  line-height: 1.54;
+  transition: transform 0.35s var(--ease-expo), box-shadow 0.35s var(--ease-expo);
+}
+
+.s9-point:hover {
+  transform: translate3d(4px, 0, 0);
+  box-shadow: 0 14px 28px -14px rgba(180, 35, 44, 0.22);
+}
+
+.s9-point-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+.s9-wishes {
+  gap: 13px;
+}
+
+.s9-wish-card {
+  position: relative;
+  background: linear-gradient(155deg, #C92933 0%, #9E1924 58%, #83111B 100%);
+  border: 1px solid rgba(255, 224, 130, 0.35);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 231, 155, 0.16),
+    0 14px 28px -14px rgba(131, 17, 27, 0.52);
+  border-radius: 17px;
+  padding: 15px 13px 14px;
+  transition: transform 0.4s var(--ease-expo), box-shadow 0.4s var(--ease-expo);
+}
+
+.s9-wish-card:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 231, 155, 0.32),
+    0 18px 32px -12px rgba(131, 17, 27, 0.6);
+}
+
+.s9-seal {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(145deg, #F6C642 0%, #E4A300 100%);
+  box-shadow:
+    0 0 0 3px rgba(255, 231, 155, 0.22),
+    0 6px 14px -4px rgba(0, 0, 0, 0.28);
+  font-size: 0.86rem;
+  margin-bottom: 8px;
+}
+
+.s9-wish-card h4 {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  letter-spacing: 0.01em;
+  color: #FFE9A3;
+  margin-bottom: 4px;
+}
+
+.s9-wish-card p {
+  font-size: 0.74rem;
+  line-height: 1.42;
+  color: rgba(255, 253, 248, 0.9);
+}
+
+/* Double-lined Gold Showcase Frame for Lì Xì live looping video */
+.s9-showcase-frame {
+  width: 100%;
+  max-width: 560px;
+  justify-self: center;
+  aspect-ratio: 6 / 5;
+  height: auto;
+  max-height: 62vh;
+  padding: 14px;
+  border: 1.5px solid var(--gold-line);
+  border-radius: 30px;
+  background: rgba(252, 248, 240, 0.92);
+  box-shadow:
+    0 0 0 6px rgba(228, 163, 0, 0.1),
+    0 24px 48px -20px rgba(38, 25, 8, 0.24);
+}
+
+.s9-showcase-frame::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(217, 155, 0, 0.42);
+  border-radius: 25px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.s9-showcase-inner {
+  border-radius: 20px;
+  background: #221410;
+}
+
+/* Tightened center crop on Slide 9: eliminates any yellow bottom strip across viewports */
+.s9-showcase-inner .s9-lixi-video {
+  width: 505%;
+  height: auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50.2%, -45.2%);
+}
+
+/* Subtle bottom vignette for rich editorial depth */
+.s9-showcase-inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(
+    180deg,
+    rgba(27, 21, 16, 0.04) 0%,
+    rgba(27, 21, 16, 0) 68%,
+    rgba(27, 21, 16, 0.22) 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* --------------------------------------------------------------------------
+   SLIDE 10 — TRADITIONAL FOLK GAMES & SPRING FESTIVALS GALLERY
+   -------------------------------------------------------------------------- */
+.s10-layout {
+  padding: 42px 68px 86px;
+  gap: 24px;
+  max-width: 1420px;
+  margin: 0 auto;
+}
+
+.s10-header {
+  align-items: flex-end;
+  gap: 28px;
+}
+
+.s10-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.s10-kicker-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.s10-emblem {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--cream-soft);
+  color: var(--gold-deep);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 18px -10px rgba(30, 18, 4, 0.28);
+  flex-shrink: 0;
+}
+
+.s10-kicker {
+  margin-bottom: 0;
+  padding: 7px 16px;
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+}
+
+.s10-title {
+  font-size: clamp(2.05rem, 3.3vw, 2.9rem);
+  letter-spacing: -0.015em;
+  width: fit-content;
+}
+
+.s10-lead {
+  max-width: 440px;
+  font-size: 0.95rem;
+  line-height: 1.58;
+  color: rgba(27, 21, 16, 0.86);
+}
+
+.s10-cards {
+  gap: 24px;
+  align-items: stretch;
+}
+
+.s10-card {
+  gap: 14px;
+  height: 100%;
+}
+
+.s10-photo {
+  height: 336px;
+  max-height: 44vh;
+  border-radius: 24px;
+  border: 2px solid rgba(255, 250, 238, 0.72);
+  box-shadow: 0 22px 42px -18px rgba(30, 18, 4, 0.32);
+  background: #2B1F16;
+}
+
+.s10-card-featured .s10-photo {
+  border-color: rgba(255, 253, 248, 0.92);
+  box-shadow:
+    0 0 0 4px rgba(255, 250, 238, 0.22),
+    0 26px 46px -16px rgba(30, 18, 4, 0.36);
+}
+
+.s10-caption {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: rgba(252, 248, 240, 0.96);
+  border: 1px solid rgba(255, 253, 248, 0.85);
+  border-radius: 16px;
+  padding: 15px 18px;
+  box-shadow: 0 14px 28px -14px rgba(30, 18, 4, 0.26);
+  transition: transform 0.35s var(--ease-expo), box-shadow 0.35s var(--ease-expo);
+}
+
+.s10-card:hover .s10-caption {
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 18px 34px -14px rgba(30, 18, 4, 0.32);
+}
+
+.s10-caption strong {
+  font-size: 1.12rem;
+  margin-bottom: 5px;
+}
+
+.s10-caption span {
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   SLIDE 11 — CLEAN MINIMAL THANK YOU FINALE
+   -------------------------------------------------------------------------- */
+.s11-layout {
+  padding: 56px 64px 96px;
+}
+
+.s11-emblem {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 248, 224, 0.95), rgba(228, 163, 0, 0.18));
+  border: 1.5px solid var(--gold);
+  box-shadow:
+    0 0 0 10px rgba(228, 163, 0, 0.08),
+    0 14px 32px -12px rgba(196, 137, 0, 0.35);
+  margin-bottom: 28px;
+}
+
+.s11-emblem::before {
+  content: '';
+  position: absolute;
+  inset: -11px;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 155, 0, 0.34);
+  pointer-events: none;
+}
+
+.s11-emblem-svg {
+  width: 44px;
+  height: 44px;
+  display: block;
+}
+
+.s11-slide.active .s11-emblem-svg {
+  animation: s11FlowerBreath 8s ease-in-out infinite;
+}
+
+@keyframes s11FlowerBreath {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50%      { transform: scale(1.06) rotate(8deg); }
+}
+
+.s11-title {
+  font-size: clamp(4.1rem, 7.8vw, 6.6rem);
+  letter-spacing: -0.02em;
+  line-height: 1.03;
+  margin-bottom: 16px;
+  text-shadow: 0 12px 30px rgba(196, 137, 0, 0.1);
+}
+
+.s11-sub {
+  font-size: clamp(1.14rem, 1.65vw, 1.44rem);
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  color: var(--ink-muted);
+  margin-bottom: 30px;
+}
+
+.s11-divider {
+  position: relative;
+  width: 148px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold) 22%, var(--gold-bright) 50%, var(--gold) 78%, transparent 100%);
+  border-radius: 99px;
+  margin-bottom: 28px;
+}
+
+.s11-divider::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border: 1.5px solid var(--cream);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.s11-qa {
+  padding: 11px 28px;
+  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow:
+    0 12px 26px -10px rgba(196, 137, 0, 0.52),
+    inset 0 1px 0 rgba(255, 250, 232, 0.65);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE SAFEGUARDS FOR PART 4
+   -------------------------------------------------------------------------- */
+@media (max-width: 1060px) {
+  .s9-layout {
+    padding: 36px 28px 80px;
+    gap: 28px;
+  }
+  .s9-showcase-frame {
+    max-width: 100%;
+    max-height: 48vh;
+  }
+  .s10-layout {
+    padding: 32px 28px 80px;
+    overflow-y: auto;
+  }
+  .s10-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .s10-lead {
+    text-align: left;
+  }
+  .s10-photo {
+    height: 240px;
+  }
+  .s11-layout {
+    padding: 40px 28px 88px;
+  }
+}
